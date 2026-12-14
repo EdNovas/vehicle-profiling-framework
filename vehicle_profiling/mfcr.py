@@ -10,7 +10,7 @@ is the area of the box divided by the area of the frame. A larger vehicle in the
 """
 import numpy as np
 
-ALPHA = 10.0
+ALPHA = 1000.0
 
 
 def class_shares(class_ids, scores, area_ratios, n_classes, alpha=ALPHA):

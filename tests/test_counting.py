@@ -12,8 +12,8 @@ CLASSES = {0: "car", 1: "pickup_truck", 2: "pedestrian"}
 
 # ------------------------------------------------------------------------------------------------------------- MFCR
 def test_mfcr_equation():
-    # Two frames as a car and one larger box as a pickup truck: w = c (1 + 10 r)
-    weights = np.array([0.5 * 1.1, 0.4 * 1.2, 0.6 * 2.0])
+    # Two frames as a car and one larger box as a pickup truck: w = c (1 + 1000 r)
+    weights = np.array([0.5 * 11.0, 0.4 * 21.0, 0.6 * 101.0])
     shares = class_shares([0, 0, 1], [0.5, 0.4, 0.6], [0.01, 0.02, 0.10], 3)
     assert shares == pytest.approx([weights[:2].sum() / weights.sum(), weights[2] / weights.sum(), 0.0])
     assert shares.sum() == pytest.approx(1.0)
