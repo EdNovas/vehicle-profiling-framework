@@ -1,0 +1,11 @@
+# ByteTrack settings for traffic camera videos.
+# Changed copy of cfg/trackers/bytetrack.yaml of Ultralytics 8.3.228 (AGPL-3.0, https://ultralytics.com/license).
+# The only change is new_track_thresh: 0.5 instead of 0.25 (second counting step, Section 2.5 of the paper).
+
+tracker_type: bytetrack
+track_high_thresh: 0.25   # boxes above this score are matched first
+track_low_thresh: 0.1     # boxes above this score are matched in the second round
+new_track_thresh: 0.5     # a new track starts only with a box of at least this score
+track_buffer: 30          # frames for which a lost track can still continue
+match_thresh: 0.8         # limit for matching a box with a track
+fuse_score: True          # use the score together with the overlap of the boxes

@@ -1,0 +1,256 @@
+# Written lists for matching make and model names (Section 2.7 of the paper and the supplement on the databases).
+#
+# The names of the models come from the column baseModel of the EPA fuel economy file. The lists below add what this
+# column does not tell. Upper and lower case, spaces and hyphens do not matter: CR-V and CRV are the same name.
+
+# Other spellings of a make.
+makes:
+  mercedes: mercedes-benz
+  mercedes benz: mercedes-benz
+  mecedes-benz: mercedes-benz
+  mercedes-amg: mercedes-benz
+  mercedes amg: mercedes-benz
+  mercedes-maybach: mercedes-benz
+  vw: volkswagen
+  chevy: chevrolet
+  land-rover: land rover
+  landrover: land rover
+  range rover: land rover
+  mini cooper: mini
+  ram trucks: ram
+  dodge ram: ram
+  dodge/ram: ram
+  alfa-romeo: alfa romeo
+  rolls royce: rolls-royce
+  bmw alpina: bmw
+  srt: dodge
+
+# Makes that are tried when a model is not found under its own make.
+related_makes:
+  ram: [dodge]
+  dodge: [ram, chrysler]
+  chrysler: [dodge]
+  plymouth: [dodge, chrysler]
+  infiniti: [nissan]
+  acura: [honda]
+  scion: [toyota]
+  genesis: [hyundai]
+  hyundai: [genesis]
+  polestar: [volvo]
+  maybach: [mercedes-benz]
+
+# More model names: models that must stay apart from another model with a similar name, and models that are sold only
+# in Canada or are too heavy for the EPA file.
+models:
+  acura: [CSX, EL]
+  audi: [A4 allroad, A6 allroad]
+  bmw: [M2, M3, M4, M5, M6, M8, X3 M, X4 M, X5 M, X6 M, 2 Series Gran Coupe, 3 Series Gran Turismo,
+        5 Series Gran Turismo, 6 Series Gran Turismo]
+  buick: [Encore GX]
+  cadillac: [Escalade ESV, Escalade EXT]
+  chevrolet: [Orlando, TrailBlazer EXT, K5 Blazer, Silverado 2500, Silverado 3500, Suburban 2500, Express 2500,
+              Express 3500, Van]
+  chrysler: [Grand Caravan]
+  dodge: [Ram Van, Ram Wagon]
+  fiat: [500L, 500X]
+  ford: [E-Series, E-Transit, F250 Pickup, F-250 Super Duty, F-350, F-350 Super Duty, Transit, Transit 150, Transit 250,
+         Transit 350, Expedition MAX, Explorer Sport, Explorer Sport Trac, Taurus X, ZX2, Police Interceptor,
+         Police Responder]
+  gmc: [Yukon XL, Envoy XL, Envoy XUV, K5 Jimmy, Sierra 2500, Sierra 3500, Yukon XL 2500, Savana 2500, Savana 3500]
+  honda: [CRX, Crosstour, Del Sol]
+  hyundai: [Elantra GT, Elantra N, Elantra Touring, Genesis Coupe, Santa Fe Sport, Santa Fe XL]
+  jeep: [Grand Cherokee L, Grand Wagoneer L, Wagoneer L, Wrangler Unlimited]
+  kia: [Rondo]
+  land rover: [Discovery Sport, Range Rover Evoque, Range Rover Sport, Range Rover Velar]
+  lincoln: [Navigator L]
+  mercedes-benz: [B-Class, M-Class, Sprinter]
+  mini: [Clubvan, Cooper Coupe]
+  mitsubishi: [Delica, Lancer Evolution, Mirage G4, Outlander Sport]
+  nissan: [Micra, NV, Rogue Select, Rogue Sport, Titan XD, Versa Note, X-Trail]
+  ram: ["1500", 1500 Classic, "2500", "3500", C/V, ProMaster]
+  subaru: [Outback Sport]
+  suzuki: [XL7]
+  toyota: [Camry Solara, Corolla Cross, Corolla iM, GR Corolla, Land Cruiser Prado, Prius c, Prius v, Prius Prime,
+           RAV4 Prime, Yaris Cross, Yaris iA]
+  volkswagen: [Atlas Cross Sport, City Golf, City Jetta, Golf Alltrack, Golf R, Golf SportWagen]
+
+# Other names of a model (Canadian names, older names, short forms). A name can stand for several models, and
+# "make:model" is a model of another make.
+same_model:
+  alfa romeo: {Guilia: Giulia}
+  audi: {allroad quattro: allroad, TT Coupe: TT, TT Roadster: TT}
+  bmw: {i3s: i3, Z4 M: Z4}
+  buick: {Allure: LaCrosse}
+  chevrolet: {Bolt: Bolt EV, Aveo5: Aveo, Optra5: Optra, C/K: [C1500, K1500, C10, K10],
+              C/K 1500: [C1500, K1500, C10, K10], C/K Series: [C1500, K1500, C10, K10],
+              C/K Pickup: [C1500, K1500, C10, K10], S-10 Blazer: Blazer, Blazer S-10: Blazer,
+              Full-Size Blazer: K5 Blazer}
+  chrysler: {300C: "300", 300M: "300", 300S: "300", T and C: Town and Country, Town and Ctry: Town and Country,
+             Grand Caravan: Voyager}
+  dodge: {Ram: ["ram:1500", D150, W150], Ram Pickup: ["ram:1500", D150, W150], Ram Truck: ["ram:1500", D150, W150],
+          Ram 1500: "ram:1500", Ram 1500 Classic: "ram:1500 Classic", Ram 2500: "ram:2500", Ram 3500: "ram:3500",
+          D-Series: [D150, D100], D150: [D150, D100], Ram Dakota: Dakota}
+  fiat: {500C: "500", 500c: "500", 500 Abarth: "500", Abarth: "500"}
+  ford: {F-Series: F150, F-Series Pickup: F150, Super Duty: [F-250 Super Duty, F-350 Super Duty],
+         F-Series Super Duty: [F-250 Super Duty, F-350 Super Duty], SVT Lightning: F150, Mach-E: Mustang Mach-E,
+         Shelby: Mustang, Shelby GT350: Mustang, Shelby GT500: Mustang, Crown Vic: Crown Victoria, T-Bird: Thunderbird,
+         Crown Victoria Police Interceptor: Crown Victoria, Police Interceptor Utility: Explorer,
+         Explorer Police Interceptor: Explorer, Police Interceptor Sedan: Taurus, Sport Trac: Explorer Sport Trac,
+         Expedition EL: Expedition MAX, Aerostar: [Aerostar Van, Aerostar Wagon], Maverik: Maverick}
+  gmc: {Colorado: Canyon, Hummer: Hummer EV, S15 Jimmy: Jimmy}
+  honda: {Civic CRX: CRX, Civic Del Sol: Del Sol, Accord Crosstour: Crosstour, Jazz: Fit, FCX Clarity: Clarity}
+  hyundai: {XG350: XG, XG300: XG, Genesis Sedan: Genesis}
+  jaguar: {XJ6: XJ, XJ8: XJ, XFR: XF, XFR-S: XF}
+  jeep: {TJ: Wrangler, YJ: Wrangler, JK: Wrangler, JL: Wrangler, Wrangler JK Unlimited: Wrangler Unlimited}
+  kia: {Forte5: Forte, Forte Koup: Forte, Rio5: Rio, Spectra5: Spectra, Magentis: Optima, e-Niro: Niro}
+  land rover: {Evoque: Range Rover Evoque, Velar: Range Rover Velar, Discovery 3: LR3, Discovery 4: LR4,
+               Discovery 2: Discovery, Discovery II: Discovery, Discovery Series II: Discovery, Discovery 5: Discovery,
+               Freelander 2: LR2}
+  mazda: {Mazda2: "2", Mazda3: "3", Mazda5: "5", Mazda6: "6", Mazdaspeed3: Speed 3, Mazdaspeed6: "6", Miata: MX-5,
+          MX-5 Miata: MX-5, B Pickup: B-Series, Pickup: B-Series, Truck: B-Series, Precidia: MX-3, MX-30 EV: MX-30,
+          Protege5: "Protege 5"}
+  mercedes-benz: {ML-Class: M-Class}
+  mitsubishi: {RVR: Outlander Sport, Pajero: Montero, Pajero Sport: Montero Sport, Lancer Evo: Lancer Evolution,
+               Evo: Lancer Evolution, Lancer Evo X: Lancer Evolution}
+  nissan: {Qashqai: Rogue Sport, Pickup: [Truck, Pickup, Hardbody], Hardbody: [Truck, Pickup, Hardbody],
+           Navara: Frontier, Pathfinder Armada: Armada}
+  pontiac: {Pursuit: G5, G5 Pursuit: G5, Montana SV6: Montana}
+  porsche: {718 Boxster: Boxster, 718 Cayman: Cayman, 718 Spyder: Boxster, "718": [Boxster, Cayman], Carrera: "911"}
+  ram: {Pickup: "1500", Dakota: "dodge:Dakota", Cargo Van: C/V}
+  saab: {9-2X: 9-2, 9-3X: 9-3, 9-4X: 9-4, 9-7X: 9-7}
+  scion: {iM: "toyota:Corolla iM"}
+  subaru: {XV Crosstrek: Crosstrek, XV: Crosstrek, STI: WRX, B9 Tribeca: Tribeca}
+  suzuki: {Grand Vitara XL-7: XL7}
+  toyota: {Pickup: Truck, Pickup Truck: Truck, Hilux: Truck, Hilux Surf: 4Runner, Solara: Camry Solara, GT86: "86",
+           GT 86: "86", iM: Corolla iM, RAV4 Plug-in Hybrid: [RAV4, RAV4 Prime], Prius PHV: Prius,
+           Celica Supra: Supra}
+  volkswagen: {Alltrack: Golf Alltrack, SportWagen: Golf SportWagen, Bug: Beetle, e-Golf: Golf,
+               Jetta GLI: GLI, Type 2: Vanagon, Westfalia: Vanagon, Transporter: Vanagon, Microbus: Vanagon}
+  volvo: {V70 XC: [XC70, V70 XC], Cross Country: [XC70, V70 XC]}
+
+# A name without a size or a version also stands for these models.
+includes:
+  audi: {allroad: [A4 allroad, A6 allroad], A4 allroad: allroad}
+  chevrolet: {Express: [Express 2500, Express 3500]}
+  ford: {F-250: F250 Pickup, Transit: [Transit 150, Transit 250, Transit 350]}
+  gmc: {Savana: [Savana 2500, Savana 3500]}
+  hyundai: {Santa Fe: [Santa Fe Sport, Santa Fe XL]}
+  jeep: {Wrangler: Wrangler Unlimited}
+  toyota: {Supra: GR Supra}
+
+# Models to use when a model has no row of its own in the range of model years.
+otherwise:
+  dodge: {Grand Caravan: [Caravan, "chrysler:Town and Country"]}
+  ford: {Expedition MAX: Expedition, F-250 Super Duty: F-250, F-350 Super Duty: F-350, Transit 150: Transit}
+  hyundai: {Elantra GT: Elantra, Santa Fe XL: Santa Fe}
+  jeep: {Wrangler Unlimited: Wrangler}
+  nissan: {Versa Note: Versa}
+  subaru: {Outback: Legacy, WRX: Impreza}
+
+# Vehicles that are heavier than the vehicles in the databases. They get no values.
+too_heavy: '\b(cutaway|chassis|bus|motor ?home|cube van|box truck)\b|\b[456]500(hd)?\b'
+
+# Texts that do not start with the name of the model, as pairs of a regular expression and its replacement. They are
+# applied in this order to the model text in lower case, after the name of the make at its start was removed.
+rewrite:
+  acura:
+    - ['^\d\.\d ?(?=tl|cl|rl|el)', '']                                     # 3.2TL
+  bmw:
+    - ['^active ?hybrid (\d)\b.*', '\1 series']
+    - ['^\w+[ -]series i([3-8])\b.*', 'i\1']                               # 4 SERIES I4 GRAN COUPE
+    - ['^(?:(\d)[ -]series|m?(\d)\d\d[a-z]*)\b.*\b(?:gran turismo|gt)\b.*', '\1\2 series gran turismo']
+    - ['^(?:2[ -]series|m?2\d\d[a-z]*)\b.*\bgran\b.*', '2 series gran coupe']
+    - ['^(?:(\d)[ -]series|m?(\d)\d\d[a-z]*)\b.*', '\1\2 series']          # 330i xDrive, M340i
+    - ['^(x\d) ?(?:xdrive)?m\b.*', '\1 m']                                 # X5M, X5 xDriveM
+  chevrolet:
+    - ['^[ckv]-?1[05]\d* (?=silverado|suburban|tahoe|avalanche|blazer)', '']     # C1500 TAHOE
+    - ['^[gh]?(\d500)(?:/\d500)? (?:chevy )?(express)\b', '\2 \1']           # 2500 EXPRESS, G1500 EXPRESS
+    - ['^(silverado|suburban|express)\b(?!.*1500/).*?\b([23]500)(?:hd)?\b.*', '\1 \2']
+    - ['^silverado\b.*\bhd\b.*', 'silverado 2500']
+    - ['^(?:chevy ?van|g-?series|(?:sport )?van|g-?[123]\d)\b.*', 'van']
+  dodge:
+    - ['^(?:ram )?(?:b-?(?:series|\d{3,4})[ /])*(van|wagon)\b.*', 'ram \1']       # B1500 Van, Ram Van 1500
+  ford:
+    - ['^.*\b[ef]-?[4-9]50\b.*', '']                                      # E-450, F-550: too heavy
+    - ['^(?:e-?series|econoline|club wagon|e-?[1-4]50)\b.*', 'e-series']
+    - ['^(?:f-?series )?super ?duty (?=f-?\d50)', '']
+    - ['^t(\d50) transit\b.*|^transit[ -](?:van |wagon )?t?-?(\d50)(?:hd)?\b.*', 'transit \1\2']
+  genesis:
+    - ['^electrified ', '']
+  gmc:
+    - ['^[ckv]-?1[05]\d* (?=sierra|suburban|yukon|jimmy)', '']
+    - ['^[gh]?(\d500)(?:/\d500)? (savana)\b', '\2 \1']
+    - ['^yukon\b(.*)\bxl\b', 'yukon xl \1']                                # Yukon Denali XL
+    - ['^(sierra|savana|yukon xl)\b(?!.*1500/).*?\b([23]500)(?:hd)?\b.*', '\1 \2']
+    - ['^sierra\b.*\bhd\b.*', 'sierra 2500']
+  hyundai:
+    - ['^genesis 2dr\b.*', 'genesis coupe']
+  lexus:
+    - ['^([a-z]{2})[- ]?[cf]?[- ]?\d{3}.*', '\1']                          # RX 350, IS 250C
+  mazda:
+    - ['^(?:mazda ?)?speed ?3\b.*|^.*mazdaspeed ?3\b.*', 'speed 3']
+    - ['^mazda ?(?=\d)', '']                                               # MAZDA3
+    - ['^b-?\d{4}\b.*|^b-?series\b.*', 'b-series']                         # B2300
+  mercedes-benz:
+    - ['^(?:amg )?gt\b', 'amg gt']
+    - ['^(?:amg|maybach) (?!gt)', '']
+    - ['^b(?=[ -]?(?:class|\d)).*(?:electric|250 ?e\b).*', 'b-class electric drive']
+    - ['^(?:ml|m)[ -]?(?:class\b|\d{2,3}[a-z]{0,2}\b).*', 'm-class']       # ML 350
+    - ['^(?!b-class electric)(cl[aeks]?|gl[abceks]?|sl[ck]?|[abcegrs])[ -]?(?:class\b|\d{2,3}[a-z]{0,2}\b).*',
+       '\1-class']                                                         # C 300 4MATIC, GLC43
+    - ['^(?!190)\d{3} ?(?:e|ce|te|d|cd|td)\b.*', 'e-class']                # 300 E (until 1995)
+    - ['^\d{3} ?(?:se|sel|sec|sd|sdl)\b.*', 's-class']
+    - ['^\d{3} ?sl\b.*', 'sl-class']
+  mini:
+    - ['^.*\b(countryman|clubman|clubvan|paceman|roadster)\b.*', '\1']
+    - ['^(?!countryman|clubman|clubvan|paceman|roadster).*\bcoupe\b.*', 'cooper coupe']
+    - ['^(?!countryman|clubman|clubvan|paceman|roadster|cooper coupe).*', 'cooper']
+  nissan:
+    - ['^nv ?\d500\b.*', 'nv']
+  saturn:
+    - ['^(s[clw])\d\b', '\1']                                              # SL2
+  subaru:
+    - ['^impreza\b.*\bwrx\b.*', 'wrx']
+    - ['^impreza\b.*\boutback (?:spt|sport)\b.*', 'impreza/outback sport']
+    - ['^legacy\b.*\bincl\. outback\b.*', 'legacy/outback']
+  toyota:
+    - ['^corolla matrix\b', 'matrix']
+  volkswagen:
+    - ['^(?:golf|jetta)\b.*\b(?:sport ?wagen|sport ?wagon|wagon)\b.*', 'golf sportwagen']
+    - ['^golf\b.*\balltrack\b.*', 'golf alltrack']
+    - ['^golf (?:.* )?gti\b.*', 'gti']
+    - ['^golf[ -].*\br\b.*', 'golf r']
+    - ['^atlas (?:cross )?sport\b.*', 'atlas cross sport']
+    - ['^passat cc\b', 'cc']
+    - ['^nms\b', 'passat']
+
+# The test car list names the manufacturer instead of the make in many rows. These are the makes to try.
+test_car_makes:
+  audi: [audi, volkswagen]
+  bmw: [bmw, mini, toyota]
+  bmx: [bmw]                             # a typing error in the list
+  bentley motors ltd.: [bentley]
+  chrysler: [chrysler, dodge, jeep, ram]
+  chrysler llc: [chrysler, dodge, jeep, plymouth, ram]
+  dodge: [dodge, ram]
+  ford: [ford, lincoln, mercury, mazda]
+  ford motor company: [ford, lincoln, mercury, mazda]
+  fuji heavy ind: [subaru]
+  general motors: [chevrolet, gmc, buick, cadillac, pontiac, oldsmobile, saturn, hummer, saab]
+  gm daewoo auto and technology company: [chevrolet, pontiac, suzuki]
+  honda: [honda, acura]
+  hyundai: [hyundai, genesis]
+  jaguar cars limited: [jaguar]
+  kia motors corporation: [kia]
+  lincoln: [lincoln, ford]
+  lincoln-mercury: [lincoln, mercury, ford]
+  mazda motor corp.: [mazda]
+  mercedes benz: [mercedes-benz, smart]
+  mercedes-benz: [mercedes-benz, smart]
+  mitsubishi motors corporation: [mitsubishi]
+  mitsubishi motors north america: [mitsubishi, dodge, chrysler]
+  new united motor mfg inc: [toyota, pontiac, chevrolet]
+  nissan: [nissan, infiniti, suzuki]
+  suzuki motor corporation: [suzuki, chevrolet]
+  toyota: [toyota, lexus, scion]
+  volkswagen: [volkswagen, audi]

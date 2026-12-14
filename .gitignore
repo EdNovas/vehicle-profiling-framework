@@ -1,0 +1,59 @@
+# Pictures and videos can show license plates and faces. They must never be committed.
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[bB][mM][pP]
+*.[gG][iI][fF]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[wW][eE][bB][pP]
+*.[hH][eE][iI][cC]
+*.[mM][pP]4
+*.[mM]4[vV]
+*.[mM][oO][vV]
+*.[aA][vV][iI]
+*.[mM][kK][vV]
+*.[wW][eE][bB][mM]
+*.[wW][mM][vV]
+*.[tT][sS]
+*.[dD][aA][vV]
+*.[hH]264
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+*.engine
+*.safetensors
+*.gguf
+*.weights
+
+# API keys and local settings
+.env
+.env.*
+*.key
+*.pem
+config.yaml
+config.*.yaml
+!config.example.yaml
+
+# Input files and results. They can hold one row per observed vehicle.
+/models/
+/data/
+/results*/
+/output*/
+/runs/
+masked/
+*.csv
+*.xlsx
+*.xls
+*.json
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/

@@ -1,0 +1,14 @@
+# Installed and tested versions (Python 3.13, Windows 11). For a GPU, install torch and torchvision for your CUDA
+# version first (https://pytorch.org/get-started/locally/).
+torch==2.9.0
+torchvision==0.24.0
+ultralytics==8.3.228         # detection and ByteTrack; another version can change the tracks and the count
+lap==0.5.12                  # needed by ByteTrack
+opencv-python==4.12.0.88
+numpy                        # tested with 2.4.6; pip may choose an older version, because opencv-python asks for one
+pandas==2.3.3
+PyYAML==6.0.3
+onnxruntime==1.20.1          # plate detector of the masking
+google-genai==1.64.0         # only for --backend gemini
+openpyxl==3.1.5              # only for EPA test car lists in xlsx format
+pytest==9.0.2                # only for the tests

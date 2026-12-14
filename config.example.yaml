@@ -1,0 +1,58 @@
+# Copy this file to config.yaml and fill in your files. Leave out what you do not need.
+# A relative path starts at the folder of this file. The README lists where each file comes from.
+
+# Year of the recording. Open model-year ranges such as "2019-present" end one year later.
+recording_year: 2026
+
+# Weight files of the YOLO models (Sections 2.3 and 2.4): gate model YOLOv8n-cls, traffic expert YOLOv8x, and street
+# expert YOLOv12x. The gate model is only needed for --camera auto.
+detection:
+  gate: models/gate.pt
+  traffic_expert: models/traffic.pt
+  street_expert: models/street.pt
+
+# Count only vehicles that pass through this part of the image: three or more [x, y] points in pixels, or null.
+counting:
+  zone: null
+
+# Speed estimation (Section 2.5), switched off while points is null.
+speed:
+  # Four points on the road in pixels, in the order far left, far right, near right, near left.
+  points: null                       # for example [[300, 200], [420, 200], [560, 400], [180, 400]]
+  width_m: 3.5                       # distance on the road between the left and the right points
+  length_m: 10                       # distance on the road between the far and the near points
+  # Optional CSV file with marked wheels of vehicles of known wheelbase, which corrects the size of the rectangle:
+  # vehicle, front_x, front_y, rear_x, rear_y, wheelbase_cm
+  wheelbase_marks: null
+
+# Local masking. The first three files are needed for --backend gemini and --mask-only.
+masking:
+  plate_model: models/yolo-v9-s-608-license-plates-end2end.onnx
+  face_model: models/face_detection_yunet_2023mar.onnx
+  open_images_model: models/yolov8x-oiv7.pt
+  # Optional third detector for plates and faces. Its weights may not be used commercially (CC BY-NC 4.0).
+  # Without it, uncertain boxes are masked as well, which sometimes hides a badge or a lamp. With it, a box is only
+  # masked if two detectors agree on it or if the main detector is sure alone.
+  urban_anonymizer: null
+  # Optional car-parts model that also masks all car glass. Leave it out for rear views: the glass shows the shape
+  # of the vehicle, and without it make and model are harder to identify.
+  glass_model: null
+
+# Vision Language Model (Section 2.7). The Gemini key is read from the environment variable GEMINI_API_KEY only.
+vlm:
+  gemini_model: gemini-3.8-flash
+  local_url: http://localhost:11434/v1      # Ollama; LM Studio uses http://localhost:1234/v1
+  local_model: gemma3:27b
+  max_vehicles: 100                         # at most this many vehicles of a video are identified
+
+# Vehicle databases (Section 2.7). The last two are optional.
+databases:
+  epa_fuel_economy: data/vehicles.csv
+  cvs_folder: data/cvs
+  epa_test_cars: data/epa_test_cars
+
+# MOVES emission factors and registered fleet (Section 2.8) as CSV files. The README describes their columns.
+emissions:
+  factors: data/moves_factors.csv
+  fleet: data/registered_fleet.csv
+  year: middle                       # middle, first or last year of the identified range
