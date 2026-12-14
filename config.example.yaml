@@ -5,7 +5,10 @@
 recording_year: 2026
 
 # Weight files of the YOLO models (Sections 2.3 and 2.4): gate model YOLOv8n-cls, traffic expert YOLOv8x, and street
-# expert YOLOv12x. The gate model is only needed for --camera auto.
+# expert YOLOv12x. The gate model is only needed for --camera auto. It is a classification model with a class named
+# traffic_cam, and every other class counts as street level. The class names that count as motor vehicles are in
+# MOTOR_VEHICLES in vehicle_profiling/detection.py. A .pt file can run code when it is loaded, so only use weights from a
+# source that you trust.
 detection:
   gate: models/gate.pt
   traffic_expert: models/traffic.pt
@@ -51,7 +54,11 @@ databases:
   cvs_folder: data/cvs
   epa_test_cars: data/epa_test_cars
 
-# MOVES emission factors and registered fleet (Section 2.8) as CSV files. The README describes their columns.
+# MOVES emission factors and registered fleet (Section 2.8) as CSV files with these columns:
+#   factors: vehicle_class, model_year, fuel, NOx, CO, HC, CO2    running exhaust in g/km (other substances are possible)
+#   fleet:   vehicle_class, model_year, fuel, count               registered vehicles of your region
+# The classes are "passenger car" and "passenger truck" (SUVs, pickups, and vans). The fuels are gasoline and diesel, and
+# electricity in the fleet. Hybrids get the gasoline factors, and electric vehicles get 0.
 emissions:
   factors: data/moves_factors.csv
   fleet: data/registered_fleet.csv
