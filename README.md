@@ -2,7 +2,7 @@
 
 This is the code of the framework in the following paper, which is under review:
 
-> Daming Wang and Laura Minet (University of Victoria). *Vehicle Profiling from Traffic Video for Emission Modeling: A
+> Daming Wang and Laura Minet (University of Victoria). *Video-Based Vehicle Profiling for Emission Modeling: A
 > Multi-Stage Framework Using Object Detection and Vision Language Models.*
 
 The framework counts and classifies the vehicles in a traffic video. If the pictures show enough detail, a Vision Language

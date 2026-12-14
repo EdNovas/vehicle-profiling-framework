@@ -56,7 +56,7 @@ def main(argv=None):
 
 def _arguments(argv):
     parser = argparse.ArgumentParser(prog="python -m vehicle_profiling",
-                                     description="Vehicle profiling from traffic video for emission modeling.")
+                                     description="Video-based vehicle profiling for emission modeling.")
     parser.add_argument("input", type=Path, help="video, picture of one vehicle, or folder with such pictures")
     parser.add_argument("--config", type=Path, default=Path("config.yaml"), help="see config.example.yaml")
     parser.add_argument("--out", type=Path, default=Path("results"), help="folder for the results")
